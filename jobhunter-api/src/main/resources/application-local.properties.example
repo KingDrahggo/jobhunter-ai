@@ -1,0 +1,6 @@
+# Local Development Environment Variables
+# Copy this file to application-local.properties and add your actual values
+# DO NOT commit application-local.properties to git!
+
+# Gemini API Key (get from https://aistudio.google.com/apikey)
+gemini.api.key=YOUR_API_KEY_HERE

@@ -10,7 +10,7 @@ jobhunter-api/target/
 jobhunter-web/node_modules/
 jobhunter-web/dist/
 
-# Ignore environment files
+# Ignore environment files and sensitive data
 jobhunter-api/src/main/resources/application-local.properties
 .env
 .env.local
