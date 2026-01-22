@@ -1,0 +1,29 @@
+# Ignore IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Ignore build outputs
+jobhunter-api/target/
+jobhunter-web/node_modules/
+jobhunter-web/dist/
+
+# Ignore environment files
+jobhunter-api/src/main/resources/application-local.properties
+.env
+.env.local
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore logs
+*.log
+logs/
+
+# Ignore temporary files
+*.tmp
+*.swp
+*~

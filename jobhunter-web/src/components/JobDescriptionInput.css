@@ -1,0 +1,31 @@
+.job-input-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.job-input-section h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.job-textarea {
+    min-height: 300px;
+    font-family: var(--font-family);
+    line-height: 1.6;
+}
+
+.char-counter {
+    text-align: right;
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+}
+
+.char-counter .warning {
+    color: var(--color-warning);
+}

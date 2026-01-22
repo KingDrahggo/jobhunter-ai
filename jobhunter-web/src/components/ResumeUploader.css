@@ -1,0 +1,113 @@
+.uploader-section {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.uploader-section h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.section-description {
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.upload-zone {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    transition: all var(--transition-base);
+    background: var(--color-bg-secondary);
+    position: relative;
+}
+
+.upload-zone.drag-active {
+    border-color: var(--color-accent-primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.upload-zone.has-file {
+    border-style: solid;
+    border-color: var(--color-success);
+}
+
+.file-input {
+    display: none;
+}
+
+.upload-prompt {
+    cursor: pointer;
+    display: block;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.upload-text {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.highlight {
+    color: var(--color-accent-primary);
+    font-weight: 500;
+}
+
+.upload-hint {
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-sm);
+}
+
+.file-selected {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.file-icon {
+    font-size: 3rem;
+}
+
+.file-info {
+    flex: 1;
+    text-align: left;
+}
+
+.file-name {
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+}
+
+.file-size {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.change-file-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .file-selected {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .file-info {
+        text-align: center;
+    }
+
+    .change-file-btn {
+        width: 100%;
+    }
+}
