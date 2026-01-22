@@ -1,109 +1,129 @@
-# JobHunter AI
+# JobHunter AI 🎯
 
-An AI-powered resume analyzer and cover letter generator built with Spring Boot and React. Helps job seekers beat Applicant Tracking Systems (ATS) by analyzing resume-job matches and generating tailored cover letters using Google's Gemini AI.
+A full-stack SaaS application that helps job seekers optimize their resumes for Applicant Tracking Systems (ATS) using AI-powered analysis and rewriting.
 
-## Features
+## 🚀 Features
 
-- 📄 **Resume Upload**: Drag-and-drop PDF or DOCX resume files
-- 🎯 **ATS Analysis**: AI-powered matching score and keyword analysis
-- 💡 **Smart Suggestions**: Personalized recommendations to improve your resume
-- ✍️ **Cover Letter Generation**: AI-generated tailored cover letters
-- 🎨 **Modern UI**: Dark theme with smooth animations
+- **ATS Resume Analysis** - Get a match score and identify missing keywords
+- **AI Resume Rewriter** - Automatically enhance your resume to match job descriptions
+- **Cover Letter Generator** - Create personalized cover letters based on your resume
+- **Token System** - Freemium model with credit-based usage (5 free credits)
+- **Smart Mock AI** - Intelligent fallback system that works without external API dependencies
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 ### Backend
-- Java 17
-- Spring Boot 3.2.2
-- Google Gemini AI API
-- Apache PDFBox & POI (document parsing)
-- Maven
+- **Java 17** with **Spring Boot 3.2.2**
+- **Maven** for dependency management
+- **Spring DevTools** for hot reloading
+- PDF/DOCX parsing with Apache PDFBox & POI
+- RESTful API architecture
 
 ### Frontend
-- React 18
-- Vite
-- Axios
-- Vanilla CSS (custom design system)
+- **React 18** with **Vite**
+- **Axios** for API communication
+- Modern CSS with design tokens
+- Responsive design with mobile support
 
-## Prerequisites
-
-- Java JDK 17+
-- Maven 3.9+
-- Node.js 20+
-- Gemini API Key ([Get one here](https://ai.google.dev/))
-
-## Setup Instructions
-
-### 1. Backend Setup
-
-```bash
-cd jobhunter-api
-
-# Create .env file with your Gemini API key
-echo "GEMINI_API_KEY=your-api-key-here" > .env
-
-# Build and run
-mvn spring-boot:run
-```
-
-The backend will start on `http://localhost:8080`
-
-### 2. Frontend Setup
-
-```bash
-cd jobhunter-web
-
-# Install dependencies
-npm install
-
-# Create .env file
-echo "VITE_API_URL=http://localhost:8080/api" > .env
-
-# Run development server
-npm run dev
-```
-
-The frontend will start on `http://localhost:5173`
-
-## Usage
-
-1. **Upload Resume**: Drag and drop your resume (PDF or DOCX)
-2. **Paste Job Description**: Copy the full job posting
-3. **Analyze**: Get ATS match score, missing keywords, and suggestions
-4. **Generate Cover Letter**: Create a tailored cover letter with one click
-
-## API Endpoints
-
-- `POST /api/analyze` - Analyze resume against job description
-- `POST /api/cover-letter` - Generate cover letter
-- `GET /api/health` - Health check
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 javaspring/
 ├── jobhunter-api/          # Spring Boot backend
-│   ├── src/main/java/com/jobhunter/
-│   │   ├── config/         # Configuration classes
-│   │   ├── controller/     # REST controllers
-│   │   ├── model/          # DTOs
-│   │   ├── service/        # Business logic
-│   │   └── JobHunterApplication.java
+│   ├── src/main/java/
+│   │   └── com/jobhunter/
+│   │       ├── controller/  # REST endpoints
+│   │       ├── service/     # Business logic & AI integration
+│   │       ├── model/       # Data models
+│   │       └── config/      # Configuration
 │   └── pom.xml
-│
 └── jobhunter-web/          # React frontend
     ├── src/
-    │   ├── components/     # React components
-    │   ├── services/       # API client
-    │   ├── App.jsx
-    │   └── index.css       # Design system
+    │   ├── components/      # React components
+    │   ├── services/        # API client
+    │   └── App.jsx
     └── package.json
 ```
 
-## License
+## 🏃 Running Locally
 
-MIT
+### Prerequisites
+- Java 17+
+- Node.js 18+
+- Maven 3.6+
 
-## Author
+### Backend
+```bash
+cd jobhunter-api
+mvn spring-boot:run
+```
+Server runs on `http://localhost:8080`
 
-Built as a portfolio project to demonstrate Java Spring Boot + React + AI integration skills.
+### Frontend
+```bash
+cd jobhunter-web
+npm install
+npm run dev
+```
+App runs on `http://localhost:5173`
+
+## 🎨 Key Features Explained
+
+### Smart Mock AI System
+The application includes an intelligent fallback system that:
+- Parses actual resume content (name, experience, skills, education)
+- Extracts keywords from job descriptions
+- Generates personalized resume rewrites
+- Creates custom cover letters
+- Works 100% offline without external API calls
+
+### Token System
+- Users start with 5 free credits
+- Each analysis or rewrite costs 1 credit
+- Simulates a freemium SaaS model
+- Easily extendable to real payment integration
+
+## 🔧 Configuration
+
+### API Key (Optional)
+If you want to use Google Gemini AI instead of the Smart Mock system:
+
+1. Get an API key from [Google AI Studio](https://aistudio.google.com/apikey)
+2. Update `jobhunter-api/src/main/resources/application.properties`:
+```properties
+gemini.api.key=YOUR_API_KEY_HERE
+```
+
+## 📝 API Endpoints
+
+- `POST /api/analyze` - Analyze resume against job description
+- `POST /api/rewrite` - Rewrite resume with AI enhancement
+- `POST /api/cover-letter` - Generate personalized cover letter
+- `GET /api/health` - Health check endpoint
+
+## 🎯 Future Enhancements
+
+- [ ] User authentication & accounts
+- [ ] Resume history & saved analyses
+- [ ] PDF export for rewritten resumes
+- [ ] Payment integration (Stripe)
+- [ ] Email delivery of results
+- [ ] LinkedIn profile optimization
+- [ ] Interview preparation tips
+
+## 📄 License
+
+MIT License - feel free to use this for your portfolio or commercial projects!
+
+## 👨‍💻 Author
+
+Built as a full-stack portfolio project demonstrating:
+- Spring Boot REST API development
+- React frontend with modern hooks
+- AI integration (with graceful fallbacks)
+- SaaS business model implementation
+- Clean architecture & separation of concerns
+
+---
+
+**Note:** This project uses a Smart Mock AI system for demo purposes. In production, you can integrate with Google Gemini, OpenAI, or other AI providers.

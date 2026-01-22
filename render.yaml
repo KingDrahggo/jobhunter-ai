@@ -1,0 +1,36 @@
+services:
+  # Backend - Spring Boot API
+  - type: web
+    name: jobhunter-api
+    env: java
+    region: oregon
+    plan: free
+    buildCommand: cd jobhunter-api && mvn clean package -DskipTests
+    startCommand: cd jobhunter-api && java -jar target/jobhunter-api-1.0.0.jar
+    envVars:
+      - key: JAVA_OPTS
+        value: -Xmx512m
+      - key: SERVER_PORT
+        value: 8080
+      - key: GEMINI_API_KEY
+        sync: false
+    healthCheckPath: /api/health
+
+  # Frontend - React App
+  - type: web
+    name: jobhunter-web
+    env: static
+    region: oregon
+    plan: free
+    buildCommand: cd jobhunter-web && npm install && npm run build
+    staticPublishPath: jobhunter-web/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: jobhunter-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
