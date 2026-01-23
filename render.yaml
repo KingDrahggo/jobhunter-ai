@@ -14,8 +14,9 @@ services:
     healthCheckPath: /api/health
 
   # Frontend - React App
-  - type: static
+  - type: web
     name: jobhunter-web
+    runtime: static
     buildCommand: cd jobhunter-web && npm install && npm run build
     staticPublishPath: jobhunter-web/dist
     pullRequestPreviewsEnabled: true
