@@ -2,34 +2,26 @@ services:
   # Backend - Spring Boot API
   - type: web
     name: jobhunter-api
-    env: java
+    runtime: docker
     region: oregon
     plan: free
-    buildCommand: cd jobhunter-api && mvn clean package -DskipTests
-    startCommand: cd jobhunter-api && java -jar target/jobhunter-api-1.0.0.jar
+    dockerfilePath: ./Dockerfile
     envVars:
-      - key: JAVA_OPTS
-        value: -Xmx512m
-      - key: SERVER_PORT
+      - key: PORT
         value: 8080
       - key: GEMINI_API_KEY
         sync: false
     healthCheckPath: /api/health
 
   # Frontend - React App
-  - type: web
+  - type: static
     name: jobhunter-web
-    env: static
-    region: oregon
-    plan: free
     buildCommand: cd jobhunter-web && npm install && npm run build
     staticPublishPath: jobhunter-web/dist
+    pullRequestPreviewsEnabled: true
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: jobhunter-api
-          envVarKey: RENDER_EXTERNAL_URL
+        value: https://jobhunter-api.onrender.com/api
     routes:
       - type: rewrite
         source: /*
