@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class GeminiConfig {
 
-    @Value("${gemini.api.key}")
+    @Value("${gemini.api.key:mock-key}")
     private String apiKey;
 
     @Value("${gemini.model:gemini-pro}")

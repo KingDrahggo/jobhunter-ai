@@ -67,6 +67,13 @@ public class JobAnalysisService {
     private String callGeminiAPI(String prompt) {
         try {
             String apiKey = geminiConfig.getApiKey();
+
+            // Check if using mock key or empty key
+            if (apiKey == null || apiKey.isEmpty() || "mock-key".equals(apiKey)) {
+                System.out.println("No valid API key found (using " + apiKey + "). Switching to Smart Mock AI...");
+                throw new IllegalStateException("Using mock key");
+            }
+
             String url = "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key="
                     + apiKey;
             System.out.println("Calling Gemini API URL: " + url.replaceAll("key=.*", "key=HIDDEN"));
