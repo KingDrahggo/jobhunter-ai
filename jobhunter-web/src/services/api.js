@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080/api').replace(/\/$/, '') + '/'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -15,7 +15,7 @@ export const analyzeResume = async (resumeFile, jobDescription) => {
   formData.append('jobDescription', jobDescription)
 
   try {
-    const response = await api.post('/analyze', formData)
+    const response = await api.post('analyze', formData)
     return response.data
   } catch (error) {
     throw new Error(error.response?.data?.message || 'Failed to analyze resume')
@@ -34,7 +34,7 @@ export const generateCoverLetter = async (resumeData, jobDescription) => {
   formData.append('jobDescription', jobDescription)
 
   try {
-    const response = await api.post('/cover-letter', formData)
+    const response = await api.post('cover-letter', formData)
     return response.data
   } catch (error) {
     throw new Error(error.response?.data?.message || 'Failed to generate cover letter')
@@ -47,7 +47,7 @@ export const rewriteResume = async (resumeFile, jobDescription) => {
   formData.append('jobDescription', jobDescription)
 
   try {
-    const response = await api.post('/rewrite', formData)
+    const response = await api.post('rewrite', formData)
     return response.data
   } catch (error) {
     throw new Error(error.response?.data?.message || 'Failed to rewrite resume')
