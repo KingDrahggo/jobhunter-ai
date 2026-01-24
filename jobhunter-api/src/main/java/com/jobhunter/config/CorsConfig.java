@@ -26,9 +26,7 @@ public class CorsConfig {
                 "https://jobhunter-web.onrender.com"));
 
         // Allowed headers
-        config.setAllowedHeaders(Arrays.asList(
-                "Origin", "Content-Type", "Accept", "Authorization",
-                "Access-Control-Allow-Origin", "Access-Control-Allow-Credentials"));
+        config.setAllowedHeaders(Arrays.asList("*"));
 
         // Allowed methods
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
