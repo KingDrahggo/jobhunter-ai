@@ -15,6 +15,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(origins = "*") // Nuclear option: Force allow all origins at controller level
 public class AnalysisController {
 
     @Autowired
