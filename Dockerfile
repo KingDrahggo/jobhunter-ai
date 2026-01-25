@@ -27,4 +27,4 @@ COPY --from=build /app/target/jobhunter-api-1.0.0.jar app.jar
 EXPOSE 8080
 
 # Run the application
-CMD ["java", "-jar", "app.jar"]
+CMD ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
