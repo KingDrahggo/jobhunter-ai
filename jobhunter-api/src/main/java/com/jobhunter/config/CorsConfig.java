@@ -19,8 +19,8 @@ public class CorsConfig {
         // Allow credentials
         config.setAllowCredentials(true);
 
-        // Allowed origins
-        config.setAllowedOrigins(Arrays.asList("*"));
+        // Allowed origins - use patterns to allow wildcard with credentials
+        config.setAllowedOriginPatterns(Arrays.asList("*"));
 
         // Allowed headers
         config.setAllowedHeaders(Arrays.asList("*"));
