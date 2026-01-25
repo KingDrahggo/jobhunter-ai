@@ -125,14 +125,6 @@ public class AnalysisController {
         }
     }
 
-    @GetMapping("/health")
-    public ResponseEntity<Map<String, String>> healthCheck() {
-        Map<String, String> response = new HashMap<>();
-        response.put("status", "UP");
-        response.put("service", "JobHunter API");
-        return ResponseEntity.ok(response);
-    }
-
     private Map<String, String> createErrorResponse(String message) {
         Map<String, String> error = new HashMap<>();
         error.put("message", message);
