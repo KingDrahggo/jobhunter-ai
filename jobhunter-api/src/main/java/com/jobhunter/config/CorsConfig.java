@@ -20,10 +20,7 @@ public class CorsConfig {
         config.setAllowCredentials(true);
 
         // Allowed origins
-        config.setAllowedOrigins(Arrays.asList(
-                "http://localhost:5173",
-                "http://localhost:3000",
-                "https://jobhunter-web.onrender.com"));
+        config.setAllowedOrigins(Arrays.asList("*"));
 
         // Allowed headers
         config.setAllowedHeaders(Arrays.asList("*"));
